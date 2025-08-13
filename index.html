@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pecado da Gula | Restaurante Gourmet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* RESET E ESTILOS GERAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --vinho: #8B0000;
+            --dourado: #D4AF37;
+            --bege: #F5F5DC;
+            --preto: #222;
+            --branco: #fff;
+            --cinza: #f8f9fa;
+            --sombra: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--preto);
+            background-color: var(--cinza);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--vinho);
+            color: var(--branco);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #6a0000;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--sombra);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+            color: var(--vinho);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--dourado);
+        }
+
+        /* CABEÇALHO */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--branco);
+            box-shadow: 0 2px 15px var(--sombra);
+            transition: all 0.3s ease;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--vinho);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--dourado);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--vinho);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--vinho);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* SEÇÃO HERO */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--branco);
+            margin-top: 0;
+            padding-top: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* SEÇÃO CARDÁPIO */
+        .menu {
+            background-color: var(--branco);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .menu-item {
+            background: var(--branco);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--sombra);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .menu-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--preto);
+        }
+
+        .menu-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--vinho);
+            margin-bottom: 15px;
+        }
+
+        /* SEÇÃO SOBRE */
+        .about {
+            background-color: var(--bege);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--sombra);
+        }
+
+        .about-image:first-child {
+            grid-column: 1 / 3;
+        }
+
+        /* SEÇÃO CONTATO */
+        .contact {
+            background-color: var(--branco);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--vinho);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--vinho);
+        }
+
+        /* RODAPÉ */
+        footer {
+            background-color: var(--preto);
+            color: var(--branco);
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--branco);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--dourado);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .whatsapp-footer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            justify-content: center;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-images {
+                margin-top: 30px;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--branco);
+                transition: all 0.4s ease;
+                z-index: 999;
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 0;
+                gap: 30px;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+
+            .hero {
+                min-height: 600px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-utensils"></i>
+                Pecado da Gula
+            </a>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#menu">Cardápio</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SEÇÃO HERO -->
+    <section class="hero" id="home">
+        <div class="container hero-content fade-in">
+            <h1>Uma Experiência Gastronômica Inesquecível</h1>
+            <p>Sabores que encantam, momentos que ficam</p>
+            <a href="#menu" class="btn">Ver Cardápio</a>
+        </div>
+    </section>
+
+    <!-- SEÇÃO CARDÁPIO -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <h2 class="section-title">Nosso Cardápio</h2>
+            <div class="menu-grid">
+                <!-- Prato 1 -->
+                <div class="menu-item fade-in">
+                    <img src="https://images.pexels.com/photos/1633578/pexels-photo-1633578.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Risoto de Funghi" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">Risoto de Funghi</h3>
+                        <p class="menu-price">R$ 68,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Gostaria de pedir o Risoto de Funghi." class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Prato 2 -->
+                <div class="menu-item fade-in delay-1">
+                    <img src="https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Filé Mignon ao Molho Madeira" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">Filé Mignon</h3>
+                        <p class="menu-price">R$ 89,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Gostaria de pedir o Filé Mignon ao Molho Madeira." class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Prato 3 -->
+                <div class="menu-item fade-in delay-2">
+                    <img src="https://images.pexels.com/photos/718742/pexels-photo-718742.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Salada Caesar" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">Salada Caesar</h3>
+                        <p class="menu-price">R$ 42,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Gostaria de pedir a Salada Caesar." class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Prato 4 -->
+                <div class="menu-item fade-in delay-3">
+                    <img src="https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Penne ao Molho Pesto" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">Penne ao Molho Pesto</h3>
+                        <p class="menu-price">R$ 54,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Gostaria de pedir o Penne ao Molho Pesto." class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Prato 5 -->
+                <div class="menu-item fade-in">
+                    <img src="https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Salmão Grelhado" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">Salmão Grelhado</h3>
+                        <p class="menu-price">R$ 78,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Gostaria de pedir o Salmão Grelhado." class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Prato 6 -->
+                <div class="menu-item fade-in delay-1">
+                    <img src="https://images.pexels.com/photos/410648/pexels-photo-410648.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Frango à Parmegiana" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">Frango à Parmegiana</h3>
+                        <p class="menu-price">R$ 56,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Gostaria de pedir o Frango à Parmegiana." class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Prato 7 -->
+                <div class="menu-item fade-in delay-2">
+                    <img src="https://images.pexels.com/photos/5907611/pexels-photo-5907611.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Ravioli de Queijo" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">Ravioli de Queijo</h3>
+                        <p class="menu-price">R$ 62,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Gostaria de pedir o Ravioli de Queijo." class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Prato 8 -->
+                <div class="menu-item fade-in delay-3">
+                    <img src="https://images.pexels.com/photos/1234535/pexels-photo-1234535.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Feijoada Completa" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">Feijoada Completa</h3>
+                        <p class="menu-price">R$ 79,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Gostaria de pedir a Feijoada Completa." class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Prato 9 -->
+                <div class="menu-item fade-in">
+                    <img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Moqueca de Camarão" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">Moqueca de Camarão</h3>
+                        <p class="menu-price">R$ 98,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Gostaria de pedir a Moqueca de Camarão." class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Prato 10 -->
+                <div class="menu-item fade-in delay-1">
+                    <img src="https://images.pexels.com/photos/704569/pexels-photo-704569.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Burrata com Tomates" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">Burrata com Tomates</h3>
+                        <p class="menu-price">R$ 48,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Gostaria de pedir a Burrata com Tomates." class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Prato 11 -->
+                <div class="menu-item fade-in delay-2">
+                    <img src="https://images.pexels.com/photos/2664216/pexels-photo-2664216.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Tiramisu" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">Tiramisu</h3>
+                        <p class="menu-price">R$ 32,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Gostaria de pedir o Tiramisu." class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Prato 12 -->
+                <div class="menu-item fade-in delay-3">
+                    <img src="https://images.pexels.com/photos/1055272/pexels-photo-1055272.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Crème Brûlée" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">Crème Brûlée</h3>
+                        <p class="menu-price">R$ 28,90</p>
+                        <a href="https://wa.me/5585982170871?text=Olá! Gostaria de pedir o Crème Brûlée." class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO SOBRE -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Nós</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>O Pecado da Gula nasceu da paixão pela gastronomia e pela arte de receber. Fundado em 2010, nosso restaurante tem como missão proporcionar experiências memoráveis através da comida, do ambiente e do serviço.</p>
+                    <p>Nossos pratos são elaborados com ingredientes frescos e selecionados, combinando técnicas tradicionais e inovações contemporâneas. Cada detalhe é cuidadosamente planejado para encantar nossos clientes.</p>
+                    <p>Além de nossa cozinha de excelência, temos um ambiente acolhedor e sofisticado, perfeito para jantares românticos, reuniões de negócios e celebrações especiais.</p>
+                    <p>Nossa equipe é treinada para oferecer um atendimento personalizado e atencioso, garantindo que cada visita ao Pecado da Gula seja única e inesquecível.</p>
+                </div>
+                <div class="about-images">
+                    <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Ambiente do Restaurante" class="about-image">
+                    <img src="https://images.pexels.com/photos/1581384/pexels-photo-1581384.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Chef Cozinhando" class="about-image">
+                    <img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Prato Gourmet" class="about-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO CONTATO -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contato</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Endereço</h3>
+                            <p>Rua das Delícias, 123 - Centro, Fortaleza - CE</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Telefone</h3>
+                            <p>(85) 3456-7890</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>contato@pecadodagula.com.br</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p>(85) 98217-0871</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/5585982170871" class="btn btn-whatsapp" style="margin-top: 20px; justify-content: center;">
+                        <i class="fab fa-whatsapp"></i> Fale Conosco pelo WhatsApp
+                    </a>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Nome</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-utensils"></i> Pecado da Gula
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Desenvolvido por Germano Lucas</p>
+                <div class="whatsapp-footer">
+                    <i class="fab fa-whatsapp"></i> (85) 98217-0871
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Função para rolagem suave
+        function smoothScroll(target) {
+            const element = document.querySelector(target);
+            window.scrollTo({
+                top: element.offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+
+        // Menu de navegação com rolagem suave
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = this.getAttribute('href');
+                smoothScroll(target);
+                
+                // Fechar menu mobile após clicar
+                if (document.getElementById('mainNav').classList.contains('active')) {
+                    document.getElementById('mainNav').classList.remove('active');
+                }
+            });
+        });
+
+        // Menu mobile toggle
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+        });
+
+        // Efeito de animação ao rolar
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Header scroll effect
+        function headerScroll() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '10px 0';
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.padding = '20px 0';
+                header.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
+            }
+        }
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+            this.reset();
+        });
+
+        // Event listeners
+        window.addEventListener('scroll', () => {
+            animateOnScroll();
+            headerScroll();
+        });
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            headerScroll();
+            animateOnScroll();
+        });
+    </script>
+</body>
+</html>
